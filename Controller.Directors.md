@@ -32,7 +32,7 @@ Edits the details of an existing director.
 #### Response 200 OK
 
 ### /directors/get-hours
-Get an array of office hours for WWSU directors for the next week.
+Get an array of office hours for WWSU directors for the next 28 days.
  - This endpoint supports sockets, uses the "directorhours" event, and returns data in the structure defined in the websockets section.
 #### Response 200
         [
