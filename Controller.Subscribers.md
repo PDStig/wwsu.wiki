@@ -15,6 +15,7 @@ Subscribe to receive push notifications for something.
 ### /subscribers/get-web
 Get an array of subscriptions for the provided device ID.
  - **Request must originate from a websocket**.
+
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID to return subscriptions for.) |
@@ -35,6 +36,7 @@ Get an array of subscriptions for the provided device ID.
 ### /subscribers/remove
 Remove push notification subscriptions.
  - **Request must originate from a websocket**.
+
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID.) |
