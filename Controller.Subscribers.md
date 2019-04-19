@@ -4,6 +4,7 @@ The subscribers endpoints deal with mobile app subscriptions to receive push not
 ### /subscribers/add
 Subscribe to receive push notifications for something.
  - **Request must originate from a websocket**.
+
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID to subscribe for push notifications.) |
