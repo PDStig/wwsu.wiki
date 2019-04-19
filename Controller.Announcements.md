@@ -1,5 +1,5 @@
 ## Announcements
-Announcements endpoints regard the internal announcements system at WWSU.
+Announcements endpoints regard the internal announcements system at WWSU. The announcements system allows WWSU to display announcements in various areas, such as DJ Controls, display signs, website, and the timesheet computer.
 
 ### /announcements/add-problem
 Report a problem to WWSU, which adds a djcontrols announcement.
