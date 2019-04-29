@@ -23,10 +23,40 @@ Request to go into automation mode. **Requires authorization**
             "topAdds": 0, // Number of Top Adds played during the show.
             "topAddsXP": 0, // Amount of XP earned for playing top adds. NOTE: This property may not exist for non-live shows.
             "IDsXP": 0, // Amount of XP earned for playing on-time top of the hour ID breaks. NOTE: This property may not exist for non-live shows.
-            "totalXP": 0, // Total XP the DJ has earned overall to date. NOTE: This property may not exist for non-live shows.
-            "remoteCredits": 0, // Total remote credits the DJ has since sails.config.custom.startOfSemester. NOTE: This property may not exist for non-live shows.
-            "totalShowTime": 0, // Total overall OnAir show time in minutes the DJ has. NOTE: This property may not exist for non-live shows.
-            "totalListenerMinutes": 0, // Total overall listener minutes the DJ has. NOTE: This property may not exist for non-live shows.
+            "semester":{  // Analytics for the last semester for this DJ. NOTE: This object may not exist for non-live shows.
+                "showtime":571, // Total minutes on the air
+                "listeners":2958, // Number of online listener minutes during their airtime
+                "ratio":5.1803852889667255, // Ratio of listener minutes to showtime
+                "xp":1812, // XP / experience earned
+                "remoteCredits":4, // Remote Credits earned
+                "shows":10, // Number of live shows aired
+                "prerecords":0, // Number of prerecorded shows aired
+                "remotes":0, // Number of remote broadcasts aired
+                "offStart":0, // Number of times the DJ started a broadcast 10+ minutes early or late
+                "offEnd":0, // Number of times the DJ ended a broadcast 10+ minutes early or late
+                "absences":3, // Number of unexcused show absences
+                "cancellations":2, // Number of show cancellations
+                "missedIDs":0, // Number of times DJ failed to take a top of the hour ID break
+                "reputationScore":47, // Raw reputation score
+                "reputationPercent":"90.4" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations.
+             },
+             "overall":{  // Lifetime analytics for this DJ. NOTE: This object may not exist for non-live shows.
+                "showtime":1353, // Total minutes on the air
+                "listeners":6064, // Number of online listener minutes during their airtime
+                "ratio":4.481892091648189, // Ratio of listener minutes to showtime
+                "xp":3981, // XP / experience earned
+                "remoteCredits":8, // Remote Credits earned
+                "shows":19, // Number of live shows aired
+                "prerecords":0, // Number of prerecorded shows aired
+                "remotes":0, // Number of remote broadcasts aired
+                "offStart":1, // Number of times the DJ started 10+ minutes early or late
+                "offEnd":0, // Number of times the DJ ended a broadcast 10+ minutes early or late
+                "absences":7, // Number of unexcused show absences
+                "cancellations":2, // Number of show cancellations
+                "missedIDs":0, // Number of times DJ failed to take a top of the hour ID break
+                "reputationScore":87, // Raw reputation score
+                "reputationPercent":"89.7" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations.
+             }
         }
 
 ### /state/break
