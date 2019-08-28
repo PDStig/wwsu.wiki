@@ -1,6 +1,18 @@
 ## Attendance
 Attendance endpoints regard records that keep track of scheduled events and when those events actually aired, if they aired. They also define groupings for log entries.
 
+### /attendance/edit
+Edit either the happened or the ignore property of an attendance record.
+- **Requires auth/director authorization**
+- **Request must originate from a websocket**.
+#### Request
+| key | criteria |
+|--|--|
+| ID | number (required; the ID of the attendance record to edit.) |
+| happened | number (optional; Change the happening status... 1 = happened, 0 = unexcused absence, -1 = excused cancellation) |
+| ignore | number (optional; 0 = count towards DJ reputation, 1 = do not count towards reputation %, 2 = do not count towards reputation % nor any reputation stats) |
+#### Response 200 OK
+
 ### /attendance/get
 Retrieve an array of show/program attendance logs for a specified date or specified DJ.
  - This endpoint supports sockets, uses the "attendance" event, and returns data in the structure defined in the websockets section. A socket is only subscribed to if dj and event parameters are not provided.
@@ -10,6 +22,7 @@ Retrieve an array of show/program attendance logs for a specified date or specif
 | key | criteria |
 |--|--|
 | date | string (optional; a moment.js parsable date that falls within the day to get log attendance records. Defaults to now.) |
+| duration | number (optional; Number of days to get records for if date is provided. Defaults to 1.) |
 | dj | number (optional; retrieve attendance records for the specified DJ ID. If provided, date is ignored.) |
 | event | string (optional; return attendance records where this string is contained within the record's event field. If provided, date is ignored. If DJ is provided, will further filter by the DJ.) |
 #### Response 200
