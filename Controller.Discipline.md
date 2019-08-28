@@ -2,7 +2,7 @@
 The discipline endpoints regard moderation for public clients (website and app users).
 
 ### /discipline/add
-Add a discipline entry.
+Discipline someone who is using the API.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
 #### Request
@@ -13,42 +13,6 @@ Add a discipline entry.
 | action | string (required; the type of discipline to issue. Must be dayban (24-hour ban), permaban (banned until the record is removed or marked inactive), or showban (will be marked inactive when the current/next show ends).) |
 | message | string (optional; the reason for issuing the discipline.) |
 #### Response 200 OK
-
-### /discipline/ban-show
-Bans the specified user until the currently live DJ/broadcast ends. Also mass deletes all website messages sent by the specified user.
- - **This endpoint is deprecated and will be removed in version 6.0.0**. Use /discipline/add instead.
- - **Requires auth/host authorization**.
- - **Request must originate from a websocket**.
-#### Request
-|key|criteria|
-|--|--|
-| host | string (required; the Recipient host or IP address to be issued the discipline) |
-#### Response 200 OK
-#### Response 500
-
-### /discipline/ban-day
-Bans the specified user for 24 hours. Also mass deletes all website messages sent by the specified user.
- - **This endpoint is deprecated and will be removed in version 6.0.0**. Use /discipline/add instead.
- - **Requires auth/host authorization**.
- - **Request must originate from a websocket**.
-#### Request
-|key|criteria|
-|--|--|
-| host | string (required; the Recipient host or IP address to be issued the discipline) |
-#### Response 200 OK
-#### Response 500
-
-### /discipline/ban-indefinite
-Bans the specified user indefinitely. Also mass deletes all website messages sent by the specified user.
- - **This endpoint is deprecated and will be removed in version 6.0.0**. Use /discipline/add instead.
- - **Requires auth/host authorization**.
- - **Request must originate from a websocket**.
-#### Request
-|key|criteria|
-|--|--|
-| host | string (required; the Recipient host or IP address to be issued the discipline) |
-#### Response 200 OK
-#### Response 500
 
 ### /discipline/edit
 Edit a discipline entry.
