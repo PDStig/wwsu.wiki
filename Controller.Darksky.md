@@ -2,7 +2,7 @@
 These endpoints regard the Darksky weather system in Node.
 
 ### darksky/get
-Get the current darksky weather information and subscribe to sockets. The response returns an array with only 1 item. This may change in a future version.
+Get the current darksky weather information for the configured location in the system, and subscribe to sockets. The response returns an array with only 1 item. This may change in a future version.
  - This endpoint supports sockets, uses the "darksky" socket event, and returns data in the structure defined in the websockets section.
 #### Response 200
     [
