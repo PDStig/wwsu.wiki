@@ -24,3 +24,13 @@ Get an array of events for the next 28 days, in no particular order (client will
             },
             ...
         ]
+
+### /calendar/remove
+Remove an event for the calendar; should only be used to remove cancellations. If you remove a record that still exists on Google Calendar, the system might add it back.
+ - **Requires auth/director authorization**
+ - **Requests must originate from a websocket**
+#### Request
+| key | criteria |
+|--|--|
+| ID | number (required; the ID of the record to remove.) |
+#### Response 200 OK
