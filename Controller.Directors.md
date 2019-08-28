@@ -41,7 +41,7 @@ Get an array of office hours for WWSU directors for the next 28 days.
                 "updatedAt": "2018-05-15T22:31:34.381Z",
                 "ID": 1,
                 "unique": "578vfod7icjde4ikdbmtii9ren_20180516T080000Z", // Unique event ID as provided by Google Calendar
-                "active": true, // Used internally
+                "active": 1, // 2 = Active but updated hours, 1 = active hours, 0 = passed hours, -1 = canceled hours.
                 "director": "Benjamin Rozzell V", // The name of the director that this office hour entry applies to
                 "start": "2018-05-16T04:00:00-04:00", // ISO string of the event start time
                 "end": "2018-05-16T08:00:00-04:00", // ISO string of the event end time
@@ -73,6 +73,16 @@ Get an array of directors in the system.
             ...
         ]
 #### Response 404
+
+### /directors/remove-hours
+Remove an event for the director hours calendar; should only be used to remove cancellations.
+ - **Requires auth/director authorization**
+ - **Request must originate from a websocket**
+#### Request
+| key | criteria |
+|--|--|
+| ID | number (required; the ID of the hour record to remove.) |
+#### Response 200 OK
 
 ### /directors/remove
 Removes a director from the system.
