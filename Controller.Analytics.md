@@ -1,6 +1,26 @@
 ## Analytics
 Analytics endpoints deal with getting analytics about WWSU, such as show statistics and other useful information.
 
+### /analytics/listeners
+Get an array of listener counts between a specified time period. Records are only recorded when there is a change in the number of online listeners connected, or when a show signs on or off the air.
+ - **Requires auth/host authorization**
+#### Request
+| key | criteria |
+|--|--|
+| start | string (required; moment() parsable string of the earliest point in time to get listener counts (system may return one record before this time as a baseline). Recommended ISO string.) |
+| end | string (required; moment() parsable string of the latest point in time to get listener counts. Recommended ISO string.) |
+#### Response 200
+    [  
+       {  
+          "createdAt":"2019-08-27T14:01:33.000Z", // The timestamp of this listener log
+          "updatedAt":"2019-08-27T14:01:33.000Z",
+          "ID":33383,
+          "dj":null, // If this listener count corresponds to a DJ's show, the DJ ID will be here, otherwise null.
+          "listeners":1 // Number of listeners connected at createdAt
+       },
+    ...
+    ]
+
 ### /analytics/showtime
 Receive comprehensive analytics about a specific DJ or all DJs in the system.
  - **Requires auth/host authorization**
