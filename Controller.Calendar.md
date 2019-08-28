@@ -19,8 +19,8 @@ Get an array of events for the next 28 days, in no particular order (client will
                 "start": "2018-05-16T04:00:00-04:00", // ISO string of the event start time
                 "end": "2018-05-16T08:00:00-04:00", // ISO string of the event end time
                 "verify": "Valid", // Verification status: Manual (event is not recognized by the system as a trigger), Valid (properly formatted event recognized by the system), Check (Event is valid but may require attention), Invalid (event will not work)
-                "verify_message": "", // Additional information regarding the verification status
-                "verify_titleHTML": "<span style=\"background: rgba(0, 0, 255, 0.2);\">Genre</span>: <span style=\"background: rgba(0, 255, 0, 0.2);\">New Rock</span>", // HTML formatted title for the calendar/verify page.
+                "verifyMessage": "", // Additional information regarding the verification status
+                "verifyTitleHTML": "<span style=\"background: rgba(0, 0, 255, 0.2);\">Genre</span>: <span style=\"background: rgba(0, 255, 0, 0.2);\">New Rock</span>", // HTML formatted title for the calendar/verify page.
             },
             ...
         ]
