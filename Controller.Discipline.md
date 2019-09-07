@@ -5,6 +5,7 @@ The discipline endpoints regard moderation for public clients (website and app u
 Discipline someone who is using the API.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set and the DJ is not on the air**.
 #### Request
 |key|criteria|
 |--|--|
