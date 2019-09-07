@@ -16,14 +16,15 @@ Edit a host and their options.
 | friendlyname | string (optional; if provided, the friendly name of this host will be modified to what is provided.) |
 | authorized | boolean (optional; if provided, whether or not the host is authorized (receives a token for restricted endpoints) will be changed to this. If false, and 1 or less authorized admin hosts exist, the edit request will be denied to prevent accidental lockout.) |
 | admin | boolean (optional; if provided, whether or not the host is an admin (should have access to admin settings in DJ Controls) will be changed to this. If false, and 1 or less authorized admin hosts exist, the edit request will be denied to prevent accidental lockout.) |
+| lockToDJ | number (optional; if provided, the host will be locked to the provided DJ ID. To be locked means this host can only start remote broadcasts, and only when the specified DJ is scheduled to do a remote. In addition, several other functions, such as sending messages to web visitors, will be rejected unless the specified DJ is on the air. Specifying null means the host will not be locked to any DJ and can start any kind of broadcast at any time. Specifying something like -1 prevents the host from ever doing these functions.) |
 | makeCalls | boolean (optional; if provided, whether or not the host should be allowed to make audio calls to other hosts (DJ Controls only) will be changed to this.) |
 | answerCalls | boolean (optional; if provided, whether or not this host should accept and answer incoming audio calls (DJ Controls only) will be changed to this.) |
 | silenceDetection | boolean (optional; if provided, whether or not this host should be in charge of silence detection will be changed to this. If trying to change to true, and another host already has this true, the request will be denied to prevent silence detection conflicts.) |
 | recordAudio | boolean (optional; if provided, whether or not this host should be in charge of recording OnAir programming will be changed to this. If trying to change to true, and another host already has this true, the request will be denied to prevent audio recording conflicts.) |
-| requests | boolean (optional; if provided, whether or not this host should be notified of new track requests will be changed to this.) |
+| requests | boolean (optional; if provided, whether or not this host should be notified of new track requests, even if this host did not start the current broadcast, will be changed to this.) |
 | emergencies | boolean (optional; if provided, whether or not this host should be notified of system problems will be changed to this.) |
 | accountability | boolean (optional; if provided, whether or not this host should be notified of DJ/director matters will be changed to this.) |
-| webmessages | boolean (optional; if provided, whether or not this host should be notified of messages sent from the web / mobile app will be changed to this.) |
+| webmessages | boolean (optional; if provided, whether or not this host should be notified of messages sent from the web / mobile app, even if this host did not start the current broadcast, will be changed to this.) |
 #### Response 200 OK
 #### Response 409 Conflict (This is thrown when the request was blocked to prevent accidental lockout)
 
@@ -45,6 +46,7 @@ Retrieve information about a host.
             "friendlyname": "OnAir Computer", // Friendly name to use for labels
             "authorized": false, // If false, this host is not authorized to use any of the endpoints in the API requiring authorization
             "admin": true, // If true, this client is an administrator and should have access to options in DJ Controls
+            "lockToDJ": null, // If a number is provided, this host can only start remote broadcasts and only when the specified DJ ID is scheduled to do a remote broadcast. If null, this host is not locked to any DJ.
             "makeCalls": true, // If true, this client should be allowed to make audio calls to other clients (Client manages audio calls themselves, not the server)
             "answerCalls": true, // If true, this client should accept and answer incoming audio calls (Client manages audio calls themselves, not the server)
             "silenceDetection": true, // If true, this client should be in charge of detecting and reporting silence (Client manages silence detection itself, not the server)
