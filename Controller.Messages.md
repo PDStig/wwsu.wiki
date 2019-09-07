@@ -27,7 +27,7 @@ Retrieve a list of messages sent within the last hour applicable to web and mobi
 ### /messages/get
 Retrieve an array of messages sent within the last hour. Used by internal WWSU applications.
  - This endpoint supports sockets, uses the "messages" event, and returns data in the structure defined in the websockets section.
- - **NOTE:** new clients should call recipients/add in order to show up as online / accepting messages to other clients.
+ - **NOTE:** new clients should call recipients/add-* in order to show up as online / accepting messages to other clients.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
 #### Response 200
@@ -47,7 +47,7 @@ Retrieve an array of messages sent within the last hour. Used by internal WWSU a
         ]
 
 ### /messages/remove
-Remove a message.
+"Removes" a message (the message is actually marked as status "deleted" but is not actually removed from the database).
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
 #### Request
@@ -71,6 +71,7 @@ Sends a message. This is used by public web and mobile clients.
 Sends a message. This is used by internal WWSU clients.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if "to" is "website" or website-*, the host making this request has lockToDJ set, and the  DJ is not on the air**.
 #### Request
 | key | criteria |
 |--|--|
