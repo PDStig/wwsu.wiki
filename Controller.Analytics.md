@@ -41,12 +41,17 @@ Receive comprehensive analytics about a specific DJ or all DJs in the system.
             "prerecords":0, // Number of prerecorded shows aired
             "remotes":0, // Number of remote broadcasts aired
             "offStart":0, // Number of times the DJ started a broadcast 10+ minutes early or late
+            "offStartArray": [], // Array of ISO timestamps of show start times that were 10+ minutes early or late and were not excused.
             "offEnd":0, // Number of times the DJ ended a broadcast 10+ minutes early or late
+            "offEndArray": [], // Array of ISO timestamps of show end times that were 10+ minutes early or late and were not excused.
             "absences":3, // Number of unexcused show absences
-            "cancellations":2, // Number of show cancellations
+            "absencesArray": [], // Array of ISO timestamps of scheduled show start times of shows that did not air and were not cancelled / excused.
+            "cancellations":2, // Number of show cancellations that were not excused from reputation.
+            "cancellationsArray": [], // Array of ISO timestamps of show start times of shows that were cancelled and not excused from reputation.
             "missedIDs":0, // Number of times DJ failed to take a top of the hour ID break
+            "missedIDsArray": [], // Array of ISO timestamps of show start times which had a missed top of the hour ID break and were not excused. Show times may appear more than once in the array if multiple IDs for the same show were missed.
             "reputationScore":47, // Raw reputation score
-            "reputationPercent":"90.4" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations.
+            "reputationPercent":"90.4" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations. This is what you should use generally when determining a DJ's reputation with WWSU.
          },
          "overall":{  // Lifetime analytics for this DJ. NOTE: This object may not exist for non-live shows.
             "showtime":1353, // Total minutes on the air
@@ -69,41 +74,7 @@ Receive comprehensive analytics about a specific DJ or all DJs in the system.
 #### Response 200 (no dj parameter provided)
     [
     {
-        "name": "George Carlin", // Name of the DJ
-        "semester":{  // Analytics for the last semester for this DJ. NOTE: This object may not exist for non-live shows.
-            "showtime":571, // Total minutes on the air
-            "listeners":2958, // Number of online listener minutes during their airtime
-            "ratio":5.1803852889667255, // Ratio of listener minutes to showtime
-            "xp":1812, // XP / experience earned
-            "remoteCredits":4, // Remote Credits earned
-            "shows":10, // Number of live shows aired
-            "prerecords":0, // Number of prerecorded shows aired
-            "remotes":0, // Number of remote broadcasts aired
-            "offStart":0, // Number of times the DJ started a broadcast 10+ minutes early or late
-            "offEnd":0, // Number of times the DJ ended a broadcast 10+ minutes early or late
-            "absences":3, // Number of unexcused show absences
-            "cancellations":2, // Number of show cancellations
-            "missedIDs":0, // Number of times DJ failed to take a top of the hour ID break
-            "reputationScore":47, // Raw reputation score
-            "reputationPercent":"90.4" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations.
-         },
-         "overall":{  // Lifetime analytics for this DJ. NOTE: This object may not exist for non-live shows.
-            "showtime":1353, // Total minutes on the air
-            "listeners":6064, // Number of online listener minutes during their airtime
-            "ratio":4.481892091648189, // Ratio of listener minutes to showtime
-            "xp":3981, // XP / experience earned
-            "remoteCredits":8, // Remote Credits earned
-            "shows":19, // Number of live shows aired
-            "prerecords":0, // Number of prerecorded shows aired
-            "remotes":0, // Number of remote broadcasts aired
-            "offStart":1, // Number of times the DJ started 10+ minutes early or late
-            "offEnd":0, // Number of times the DJ ended a broadcast 10+ minutes early or late
-            "absences":7, // Number of unexcused show absences
-            "cancellations":2, // Number of show cancellations
-            "missedIDs":0, // Number of times DJ failed to take a top of the hour ID break
-            "reputationScore":87, // Raw reputation score
-            "reputationPercent":"89.7" // Reputation %; the higher the %, the more reliable the DJ is with complying with FCC and station regulations.
-         }
+        // Same object format as when a dj parameter was specified... see above)
     },
     ...
     ]
