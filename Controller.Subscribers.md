@@ -8,14 +8,13 @@ Subscribe to receive push notifications for something.
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID to subscribe for push notifications.) |
-| type | string (required; the type of subscription. Must be one of the following: ["calendar-once", "calendar-all", "request"]) |
-| subtype | string (required; the specific item to subscribe to. For calendar-once, this is the Google Calendar event ID. For calendar-all, this is the event title (If an event prefix is not specified, we will subscribe to all prefixes (eg. "Show: ", "Remote: ", "Prerecord: ", etc.). For request, this is the ID of the track requested.) |
+| type | string (required; the type of subscription. Must be one of the following: ["calendar-once", "calendar-all", "request", "emergencies", "accountability"]) |
+| subtype | string (required; the specific item to subscribe to. For calendar-once, this is the Google Calendar event ID. For calendar-all, this is the event title (If an event prefix is not specified, we will subscribe to all prefixes (eg. "Show: ", "Remote: ", "Prerecord: ", etc.). For request, this is the ID of the track requested. For emergencies and accountability, this is the ID of the director in the director model) |
 #### Response 200 OK
 
 ### /subscribers/get-web
 Get an array of subscriptions for the provided device ID.
  - **Request must originate from a websocket**.
-
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID to return subscriptions for.) |
@@ -40,6 +39,6 @@ Remove push notification subscriptions.
 | key | criteria |
 |--|--|
 | device | string (required; the OneSignal UUID.) |
-| type | string (required; the type of subscription to remove from. Must be one of the following: ["calendar-once", "calendar-all"]) |
+| type | string (required; the type of subscription to remove from. Must be one of the following: ["calendar-once", "calendar-all", "emergencies", "accountability"]) |
 | subtype | string (required; the specific item to remove the subscription from.) |
 #### Response 200 OK
