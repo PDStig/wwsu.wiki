@@ -32,7 +32,11 @@ Get an array of tracks from the automation system.
 | key | criteria |
 |--|--|
 | ID | number (If only getting a specific song, provide the song's ID number. If provided, the return song array will also contain category, request, and spins. If not provided, will return an array of requestable songs without category, request, nor spins.) |
+| ignoreNonMusic | boolean (optional; If true, tracks that cannot be requested (not in categories.music) will not be returned (ignored if an ID was provided). Defaults to false.) |
+| ignoreDisabled | boolean (optional; If true, no disabled songs will be returned (ignored if an ID was provided). Defaults to false.) |
+| ignoreSpins | boolean (optional; If true, spin data will not be returned (spin data is never returned if ID is not specified). This will increase response time significantly. Defaults to false.) |
 | search | string (If provided, return only songs that contain the provided string in the artist or the title.) |
+| category | string (optional; Optionally filter by configured Node music category. Specified category must exist in sails.config.custom.categories) |
 | subcategory | number (optional; if provided, filter by the provided subcategory ID) |
 | genre | number (optional; if provided, filter by the provided  genre ID) |
 | limit | number (Maximum number of songs to return. Defaults to 25.) |
@@ -100,7 +104,7 @@ Get an array of tracks from the automation system.
                 "original_metadata": 0, // If 1, clients should use original metadata, not current metadata.
                 "category": "Podcasts >> Best of George Carlin", // String containing the name of the category and subcategory of the track. This is only provided if ID was specified during the request.
                 "request": {"requestable": false, "message": "You cannot request a non-music track.", "listDiv": "info", "type": "nonMusic"}, // Request object. If requestable is true, the track can be requested. listDiv is the color class to use for color coding this track on a list. Type is a short phrase describing the reason for not being able to request the track. This is only provided if ID was specified during the request.
-                "spins": {7: 1, 30: 4, "YTD": 12, 365: 28} // Spin counts. Keys... 7 = last 7 days, 30 = last 30 days, YTD = Since January 1, 365: last year. This is only provided if ID was specified during the request.
+                "spins": {7: 1, 30: 4, "YTD": 12, 365: 28} // Spin counts. Keys... 7 = last 7 days, 30 = last 30 days, YTD = Since January 1, 365: last year. This is only provided if ID was specified during the request and ignoreSpins is not true.
             },
             ...
         ]
@@ -115,25 +119,28 @@ Mark a track as liked. Depending on configuration, this might also bump the trac
 #### Response 200 OK
 #### Response 500 various errors if a track cannot be liked at this time
 
-### /songs/queue-add
-Queue a Top Add into RadioDJ. If in a show, will play the Add immediately. **Requires authorization**
- - **Requires auth/host authorization**.
- - **Request must originate from a websocket**.
-#### Response 200
-
 ### /songs/queue-liner
-Queue and play a Sports Liner. Will error if we are not in a sports broadcast. **Requires authorization**
+Queue and play a Sports Liner. Will error if we are not in a sports broadcast.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set and the DJ is not on the air**.
 #### Response 200
 #### Response 500
 
 ### /songs/queue-psa
-Add a PSA into the RadioDJ queue. **Requires authorization**
+Add a PSA into the RadioDJ queue.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set and the DJ is not on the air**.
 #### Request
 | key | criteria |
 |--|--|
 | duration | number (optional; if provided, the PSA queued will be this long in seconds, +/- 5 seconds. Defaults to 30.) |
+#### Response 200
+
+### /songs/queue-top-add
+Queue a Top Add into RadioDJ. If in a show, will play the Add immediately.
+ - **Requires auth/host authorization**.
+ - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set and the DJ is not on the air**.
 #### Response 200
