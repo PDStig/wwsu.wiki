@@ -8,9 +8,9 @@ Get the current meta as an object.
         {
             state: '', // State of the WWSU system
             dj: null, // The ID of the DJ currently on the air, or null if not applicable.
+            attendanceID: null, // The ID of the Attendance record the system is currently running under
             show: '', // If someone is on the air, host name - show name, or name of sports for sports broadcasts
             showStamp: null, // When a show starts, this is the ISO timestamp which the show began
-            attendanceID: null, // The ID of the Attendance record the system is currently running under
             track: '', // Currently playing track either in automation or manually logged
             trackID: 0, // The ID of the track currently playing
             trackIDSubcat: 0, // The ID of the subcategory the currently playing track falls in
@@ -24,13 +24,15 @@ Get the current meta as an object.
             requestedBy: '', // The user who requested this track, if requested
             requestedMessage: '', // The provided message for this track request, if requested
             genre: '', // Name of the genre or rotation currently being played, if any
+            playlist: null, // Name of the playlist we are currently airing
+            playlistPosition: -1, // Current position within the playlist
+            playlistPlayed: null // Use moment.toISOString() when changing in changeMeta! If you directly store a moment instance here, database updating will fail
             topic: '', // If the DJ specified a show topic, this is the topic.
             stream: '', // Meta for the internet radio stream
             radiodj: '', // REST IP of the RadioDJ instance currently in control
-            djcontrols: 'EngineeringPC', // Hostname of the computer in which has activated the most recent live/sports/remote broadcast via DJ Controls
             line1: 'We are unable to provide now playing info at this time.', // First line of meta for display signs
             line2: '', // Second line of meta for display signs
-            time: moment().toISOString(true), // ISO string of the current WWSU time. NOTE: time is only pushed in websockets every night at 11:50pm for re-sync. Clients should keep their own time ticker in sync with this value.
+            time: '2019-09-06T21:23:06.905-04:00', // ISO string of the current WWSU time. NOTE: time is only pushed in websockets sparingly. Clients should keep their own time ticker in sync with this value.
             listeners: 0, // Number of current online listeners
             listenerpeak: 0, // Number of peak online listeners
             queueFinish: null, // An ISO timestamp of when the queue is expected to finish. NOTE: To conserve data, this is only pushed through websockets when the expected finish time changes by more than 1 second. Also, this will be null when not playing anything.
@@ -39,10 +41,7 @@ Get the current meta as an object.
             playing: false, // Whether or not something is currently playing in the active RadioDJ
             changingState: null, // If not null, all clients should lock out of any state-changing (state/*) API hits until this is null again. Will be state changing string otherwise.
             lastID: null, // An ISO timestamp of when the last top of hour ID break was taken.
-            webchat: true, // Set to false to restrict the ability to send chat messages through the website
-            playlist: null, // Name of the playlist we are currently airing
-            playlist_position: -1, // Current position within the playlist
-            playlist_played: null // Use moment.toISOString() when changing in changeMeta! If you directly store a moment instance here, database updating will fail
+            webchat: true // Set to false to restrict the ability to send chat messages through the website
         }
 
 ### states
@@ -60,7 +59,8 @@ The value of the meta state key can be any of the following strings:
  - **live_on**: A live show is airing.
  - **live_break**: A live show is on break.
  - **live_returning**: A live show is about to resume.
- - **live_prerecord**: A prerecorded show or podcast is currently airing.
+ - **prerecord_on**: A prerecorded show is airing.
+ - **prerecord_break**: A prerecorded show is airing, but the current track playing is not from the prerecord. We are probably on break.
  - **remote_on**: A remote broadcast is currently airing.
  - **remote_break**: A remote broadcast is taking a break.
  - **remote_break_disconnected**: A remote broadcast is on break because the remote stream disconnected from WWSU.
