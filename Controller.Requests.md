@@ -47,6 +47,7 @@ Immediately queue or play a request. **Requires Authorization**.
  - If live / sports / remote / sportsremote, will queue and immediately begin playing it.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set, and the DJ is not on the air**.
 #### Request
 | key | criteria |
 |--|--|
