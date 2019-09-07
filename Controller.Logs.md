@@ -6,6 +6,7 @@ Add a log into the system.
  - **NOTE:** if provided logtype is "manual", and trackArtist and trackTitle were provided, now playing metadata will be updated with that info. If logtype is "manual", and trackArtist or trackTitle is not provided, now playing metadata will be cleared.
  - **Requires auth/host authorization**.
  - **Request must originate from a websocket**.
+ - **Request might get blocked if the host making this request has lockToDJ set and the DJ is not on the air**.
 #### Request
 | key | criteria |
 |--|--|
